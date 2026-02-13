@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Yarecita 💖</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:'Comic Sans MS', cursive;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(270deg,#ff9ecf,#ff4d6d,#ff1e56,#ff9ecf);
+    background-size:800% 800%;
+    animation: glow 10s ease infinite;
+}
+
+@keyframes glow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    font-size:7vw;
+    max-width:90%;
+    text-shadow:2px 2px 15px #ff004c;
+}
+
+.buttons{
+    position:relative;
+    width:100%;
+    height:120px;
+    margin-top:30px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:5vw;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.3s;
+    position:absolute;
+}
+
+#yesBtn{
+    background:#ff1e56;
+    color:white;
+    left:25%;
+}
+
+#noBtn{
+    background:white;
+    color:#ff1e56;
+    right:25%;
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform: translateY(100vh); opacity:1;}
+    100%{transform: translateY(-10vh); opacity:0;}
+}
+
+/* Sobre */
+.envelope-container{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:350px;
+}
+
+.envelope{
+    width:100%;
+    height:200px;
+    background:#ff1e56;
+    position:relative;
+    border-radius:10px;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:50% solid transparent;
+    border-right:50% solid transparent;
+    border-bottom:100px solid #ff4d6d;
+    transform-origin:top;
+    transition:1s;
+}
+
+.letter{
+    position:absolute;
+    top:20px;
+    left:5%;
+    width:90%;
+    height:160px;
+    background:white;
+    color:#ff1e56;
+    border-radius:10px;
+    padding:15px;
+    transform:translateY(100%);
+    transition:1s;
+}
+
+.letter h2{
+    font-size:5vw;
+}
+
+.letter p{
+    font-size:4vw;
+}
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.open .letter{
+    transform:translateY(0);
+}
+
+/* Fuegos artificiales */
+.firework{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{transform:scale(1); opacity:1;}
+    100%{transform:scale(20); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>¿Quieres ser mi 14 de febrero? 💘</h1>
+
+<div class="buttons">
+    <button id="yesBtn">Sí 💖</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<div class="envelope-container" id="envelopeContainer">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+            <h2>💌 Muchas gracias Yarecita ❤️</h2>
+            <p>Prometo hacer este 14 de febrero inolvidable 💕</p>
+        </div>
+    </div>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let size = 1;
+
+/* Función mover NO */
+function moveNo(){
+    let maxX = window.innerWidth - noBtn.offsetWidth;
+    let maxY = window.innerHeight - noBtn.offsetHeight;
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", function(){
+    size += 0.25;
+    yesBtn.style.transform = "scale("+size+")";
+    moveNo();
+});
+
+/* Botón SÍ */
+yesBtn.addEventListener("click", function(){
+    document.querySelector(".buttons").style.display="none";
+    document.querySelector("h1").style.display="none";
+    let envelope = document.getElementById("envelopeContainer");
+    envelope.style.display="block";
+    setTimeout(()=>{
+        document.getElementById("envelope").classList.add("open");
+    },500);
+    startFireworks();
+});
+
+/* Corazones */
+function createHeart(){
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+/* Fuegos artificiales */
+function startFireworks(){
+    setInterval(()=>{
+        let fw = document.createElement("div");
+        fw.classList.add("firework");
+        fw.style.left=Math.random()*100+"vw";
+        fw.style.top=Math.random()*100+"vh";
+        fw.style.background="hsl("+Math.random()*360+",100%,50%)";
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(),1000);
+    },200);
+}
+</script>
+
+</body>
+</html>
